@@ -1,0 +1,669 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FreelanceOS — 120 AI Prompts + 8 Notion Templates</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --black: #0a0a0a;
+    --white: #f5f0e8;
+    --gold: #e8c547;
+    --gold-dim: #a88c2a;
+    --red: #e84747;
+    --green: #2ecc71;
+    --card-bg: #111111;
+    --border: rgba(232,197,71,0.18);
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    background: var(--black);
+    color: var(--white);
+    font-family: 'DM Mono', monospace;
+    font-weight: 300;
+    overflow-x: hidden;
+  }
+
+  /* ── NOISE OVERLAY ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── HERO ── */
+  .hero {
+    position: relative;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    padding: clamp(2rem, 8vw, 6rem) clamp(1.5rem, 6vw, 5rem);
+    border-bottom: 1px solid var(--border);
+    overflow: hidden;
+  }
+
+  .hero::after {
+    content: '';
+    position: absolute;
+    top: -40%;
+    right: -20%;
+    width: 70vw;
+    height: 70vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,197,71,0.07) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    background: rgba(232,197,71,0.1);
+    border: 1px solid var(--gold);
+    color: var(--gold);
+    font-size: 0.7rem;
+    letter-spacing: 0.15em;
+    text-transform: uppercase;
+    padding: 0.4rem 1rem;
+    border-radius: 100px;
+    width: fit-content;
+    margin-bottom: 2.5rem;
+    animation: fadeUp 0.6s ease both;
+  }
+
+  .badge span { display: inline-block; width: 7px; height: 7px; border-radius: 50%; background: var(--gold); animation: pulse 1.4s infinite; }
+
+  @keyframes pulse { 0%,100%{opacity:1;transform:scale(1)} 50%{opacity:0.4;transform:scale(0.7)} }
+
+  h1 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2.8rem, 7vw, 6.5rem);
+    line-height: 0.95;
+    letter-spacing: -0.03em;
+    animation: fadeUp 0.6s 0.1s ease both;
+  }
+
+  h1 em {
+    font-style: normal;
+    color: var(--gold);
+    position: relative;
+  }
+
+  .hero-sub {
+    margin-top: 2rem;
+    font-size: clamp(0.95rem, 1.8vw, 1.15rem);
+    line-height: 1.7;
+    max-width: 540px;
+    opacity: 0.7;
+    animation: fadeUp 0.6s 0.2s ease both;
+  }
+
+  .cta-row {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 1.2rem;
+    margin-top: 3rem;
+    animation: fadeUp 0.6s 0.3s ease both;
+  }
+
+  .btn-primary {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    background: var(--gold);
+    color: var(--black);
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    padding: 1rem 2rem;
+    border-radius: 4px;
+    text-decoration: none;
+    transition: transform 0.2s, box-shadow 0.2s;
+    box-shadow: 0 0 0 0 rgba(232,197,71,0.4);
+  }
+
+  .btn-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 30px rgba(232,197,71,0.3);
+  }
+
+  .btn-primary svg { transition: transform 0.2s; }
+  .btn-primary:hover svg { transform: translateX(3px); }
+
+  .price-tag {
+    font-size: 0.85rem;
+    opacity: 0.6;
+  }
+
+  .price-tag strong { color: var(--gold); font-size: 1.1rem; }
+
+  /* ── SCROLL MARQUEE ── */
+  .marquee-wrap {
+    overflow: hidden;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    padding: 0.9rem 0;
+    background: rgba(232,197,71,0.03);
+  }
+
+  .marquee-track {
+    display: flex;
+    gap: 3rem;
+    width: max-content;
+    animation: marquee 22s linear infinite;
+    font-size: 0.72rem;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--gold);
+    opacity: 0.7;
+  }
+
+  @keyframes marquee { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+
+  /* ── SECTION ── */
+  section {
+    padding: clamp(3rem, 8vw, 7rem) clamp(1.5rem, 6vw, 5rem);
+  }
+
+  .section-label {
+    font-size: 0.68rem;
+    letter-spacing: 0.2em;
+    text-transform: uppercase;
+    color: var(--gold);
+    margin-bottom: 1rem;
+    opacity: 0.8;
+  }
+
+  h2 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 800;
+    font-size: clamp(2rem, 4.5vw, 3.5rem);
+    line-height: 1.05;
+    letter-spacing: -0.025em;
+    margin-bottom: 3rem;
+  }
+
+  /* ── WHAT YOU GET ── */
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5px;
+    background: var(--border);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .grid-item {
+    background: var(--card-bg);
+    padding: 2rem 1.8rem;
+    transition: background 0.2s;
+  }
+
+  .grid-item:hover { background: #161616; }
+
+  .grid-item .icon {
+    font-size: 1.6rem;
+    margin-bottom: 1rem;
+  }
+
+  .grid-item h3 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 1rem;
+    margin-bottom: 0.5rem;
+    color: var(--white);
+  }
+
+  .grid-item p {
+    font-size: 0.82rem;
+    line-height: 1.7;
+    opacity: 0.55;
+  }
+
+  /* ── PROMPTS ── */
+  .prompts-section { border-top: 1px solid var(--border); }
+
+  .prompt-list {
+    display: flex;
+    flex-direction: column;
+    gap: 0;
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+
+  .prompt-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 1.2rem;
+    padding: 1.2rem 1.5rem;
+    border-bottom: 1px solid var(--border);
+    transition: background 0.15s;
+  }
+
+  .prompt-item:last-child { border-bottom: none; }
+  .prompt-item:hover { background: #111; }
+
+  .prompt-num {
+    font-size: 0.65rem;
+    color: var(--gold);
+    opacity: 0.6;
+    min-width: 2rem;
+    padding-top: 0.15rem;
+  }
+
+  .prompt-item p {
+    font-size: 0.85rem;
+    line-height: 1.5;
+    opacity: 0.75;
+  }
+
+  /* ── PROOF ── */
+  .proof-section { border-top: 1px solid var(--border); }
+
+  .testimonials {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+    gap: 1rem;
+  }
+
+  .tcard {
+    background: var(--card-bg);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 1.8rem;
+  }
+
+  .tcard .stars { color: var(--gold); font-size: 0.85rem; margin-bottom: 1rem; }
+
+  .tcard blockquote {
+    font-size: 0.88rem;
+    line-height: 1.7;
+    opacity: 0.75;
+    margin-bottom: 1.2rem;
+    font-style: italic;
+  }
+
+  .tcard .author {
+    font-family: 'Syne', sans-serif;
+    font-size: 0.78rem;
+    font-weight: 700;
+    opacity: 0.5;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FAQ ── */
+  .faq-section { border-top: 1px solid var(--border); }
+
+  details {
+    border-bottom: 1px solid var(--border);
+    padding: 1.3rem 0;
+  }
+
+  summary {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.98rem;
+    cursor: pointer;
+    list-style: none;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+
+  summary::-webkit-details-marker { display: none; }
+
+  summary::after {
+    content: '+';
+    font-size: 1.3rem;
+    color: var(--gold);
+    transition: transform 0.2s;
+    line-height: 1;
+  }
+
+  details[open] summary::after { transform: rotate(45deg); }
+
+  details p {
+    margin-top: 1rem;
+    font-size: 0.85rem;
+    line-height: 1.8;
+    opacity: 0.6;
+  }
+
+  /* ── FINAL CTA ── */
+  .final-cta {
+    border-top: 1px solid var(--border);
+    text-align: center;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .final-cta::before {
+    content: '';
+    position: absolute;
+    bottom: -30%;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 60vw;
+    height: 60vw;
+    border-radius: 50%;
+    background: radial-gradient(circle, rgba(232,197,71,0.06) 0%, transparent 65%);
+    pointer-events: none;
+  }
+
+  .final-cta h2 { margin-bottom: 1rem; }
+
+  .final-cta p {
+    font-size: 0.9rem;
+    opacity: 0.55;
+    max-width: 400px;
+    margin: 0 auto 2.5rem;
+    line-height: 1.7;
+  }
+
+  .guarantee {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 0.72rem;
+    opacity: 0.45;
+    margin-top: 1.5rem;
+    letter-spacing: 0.08em;
+  }
+
+  /* ── FOOTER ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 1.8rem clamp(1.5rem, 6vw, 5rem);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.72rem;
+    opacity: 0.35;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  /* ── STICKY BUY BAR ── */
+  .sticky-bar {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: rgba(10,10,10,0.95);
+    backdrop-filter: blur(12px);
+    border-top: 1px solid var(--border);
+    padding: 0.9rem clamp(1.5rem, 6vw, 5rem);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    z-index: 99;
+    transform: translateY(100%);
+    transition: transform 0.3s ease;
+    flex-wrap: wrap;
+  }
+
+  .sticky-bar.visible { transform: translateY(0); }
+
+  .sticky-bar .label {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    font-size: 0.9rem;
+  }
+
+  .sticky-bar .label span { color: var(--gold); }
+
+  .sticky-bar .btn-primary { padding: 0.7rem 1.5rem; font-size: 0.9rem; }
+
+  /* ── ANIMATIONS ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+
+  .reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    transition: opacity 0.6s ease, transform 0.6s ease;
+  }
+
+  .reveal.in { opacity: 1; transform: none; }
+
+  /* ── RESPONSIVE ── */
+  @media (max-width: 600px) {
+    .cta-row { flex-direction: column; align-items: flex-start; }
+    footer { justify-content: center; text-align: center; }
+    .sticky-bar { justify-content: center; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════ HERO ═══════════════════════════════ -->
+<section class="hero">
+  <div class="badge">
+    <span></span> Digital Download — Instant Access
+  </div>
+
+  <h1>
+    Work smarter.<br>
+    Bill <em>more.</em><br>
+    Stress less.
+  </h1>
+
+  <p class="hero-sub">
+    FreelanceOS gives you 120 battle-tested AI prompts and 8 Notion templates to run your entire freelance business — from client outreach to invoice follow-up — in one lean system.
+  </p>
+
+  <div class="cta-row">
+    <a href="https://franklyn86.gumroad.com/l/rcibv" target="_blank" class="btn-primary">
+      Get Instant Access
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+    </a>
+    <p class="price-tag">One-time payment · <strong>No subscription</strong></p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ MARQUEE ═══════════════════════════════ -->
+<div class="marquee-wrap">
+  <div class="marquee-track">
+    <span>120 AI Prompts</span><span>·</span>
+    <span>8 Notion Templates</span><span>·</span>
+    <span>Client Outreach</span><span>·</span>
+    <span>Proposal Writing</span><span>·</span>
+    <span>Invoice Follow-Up</span><span>·</span>
+    <span>Project Management</span><span>·</span>
+    <span>Rate Negotiation</span><span>·</span>
+    <span>Instant Download</span><span>·</span>
+    <span>120 AI Prompts</span><span>·</span>
+    <span>8 Notion Templates</span><span>·</span>
+    <span>Client Outreach</span><span>·</span>
+    <span>Proposal Writing</span><span>·</span>
+    <span>Invoice Follow-Up</span><span>·</span>
+    <span>Project Management</span><span>·</span>
+    <span>Rate Negotiation</span><span>·</span>
+    <span>Instant Download</span><span>·</span>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════ WHAT YOU GET ═══════════════════════════════ -->
+<section class="reveal">
+  <p class="section-label">// What's inside</p>
+  <h2>Everything a freelancer<br>actually needs.</h2>
+
+  <div class="grid-2">
+    <div class="grid-item">
+      <div class="icon">🎯</div>
+      <h3>Cold Outreach Prompts</h3>
+      <p>Plug-and-play prompts to write DMs, cold emails, and LinkedIn messages that actually get replies — without sounding robotic.</p>
+    </div>
+    <div class="grid-item">
+      <div class="icon">📄</div>
+      <h3>Proposal & Pitch Templates</h3>
+      <p>Win more projects with polished proposals. AI-assisted copy that positions your value and closes deals faster.</p>
+    </div>
+    <div class="grid-item">
+      <div class="icon">💬</div>
+      <h3>Client Communication Scripts</h3>
+      <p>Handle scope creep, difficult clients, late payments, and awkward conversations — with confidence and professionalism.</p>
+    </div>
+    <div class="grid-item">
+      <div class="icon">💸</div>
+      <h3>Rate Negotiation Prompts</h3>
+      <p>Stop undercharging. Use proven language to negotiate higher rates and package your services more strategically.</p>
+    </div>
+    <div class="grid-item">
+      <div class="icon">🗂️</div>
+      <h3>8 Ready-Made Notion Templates</h3>
+      <p>Client tracker, project dashboard, invoice log, and more — set up your operating system in under an hour.</p>
+    </div>
+    <div class="grid-item">
+      <div class="icon">⚡</div>
+      <h3>Instant Digital Download</h3>
+      <p>Pay once, get everything immediately. No upsells, no subscription, no waiting. Yours forever.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SAMPLE PROMPTS ═══════════════════════════════ -->
+<section class="prompts-section reveal">
+  <p class="section-label">// Sample prompts</p>
+  <h2>See what's inside<br>before you buy.</h2>
+
+  <div class="prompt-list">
+    <div class="prompt-item">
+      <span class="prompt-num">01</span>
+      <p>"Write a 3-sentence cold DM to [type of client] explaining that I help them [outcome]. Make it feel human, not salesy."</p>
+    </div>
+    <div class="prompt-item">
+      <span class="prompt-num">02</span>
+      <p>"I have a client asking me to add extra work that's outside the agreed scope. Write a polite but firm email to redirect them."</p>
+    </div>
+    <div class="prompt-item">
+      <span class="prompt-num">03</span>
+      <p>"Help me write a proposal for [project type] that emphasizes ROI for the client and positions my rate as an investment."</p>
+    </div>
+    <div class="prompt-item">
+      <span class="prompt-num">04</span>
+      <p>"Write a follow-up message for an invoice that's 14 days overdue. Polite but firm. Include a call to action."</p>
+    </div>
+    <div class="prompt-item">
+      <span class="prompt-num">05</span>
+      <p>"I want to raise my rate from $X to $Y with an existing client. Write the email that makes this a smooth conversation."</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ SOCIAL PROOF ═══════════════════════════════ -->
+<section class="proof-section reveal">
+  <p class="section-label">// What freelancers say</p>
+  <h2>Built for people doing<br>real freelance work.</h2>
+
+  <div class="testimonials">
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The cold outreach prompts alone paid for this 10x over. I landed a client within 3 days of using them."</blockquote>
+      <p class="author">Adaeze O. — Freelance Copywriter</p>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <blockquote>"I stopped dreading client emails. These scripts made me sound like I've been doing this for 10 years."</blockquote>
+      <p class="author">Tobi M. — UI/UX Designer</p>
+    </div>
+    <div class="tcard">
+      <div class="stars">★★★★★</div>
+      <blockquote>"The Notion templates are incredibly well thought out. My whole freelance operation is finally organized."</blockquote>
+      <p class="author">Kemi A. — Brand Strategist</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FAQ ═══════════════════════════════ -->
+<section class="faq-section reveal">
+  <p class="section-label">// FAQ</p>
+  <h2>Quick answers.</h2>
+
+  <details>
+    <summary>What do I get exactly?</summary>
+    <p>You get 120 AI prompts organized by use case (outreach, proposals, client communication, negotiation, content, and more) plus 8 Notion templates. Everything is delivered as an instant digital download after purchase.</p>
+  </details>
+  <details>
+    <summary>Do I need to know how to code or be technical?</summary>
+    <p>Not at all. You copy-paste the prompts into ChatGPT, Claude, or any AI tool. The Notion templates work out of the box with a free Notion account.</p>
+  </details>
+  <details>
+    <summary>What AI tools do these prompts work with?</summary>
+    <p>They're designed to work with ChatGPT, Claude, Gemini, and any major LLM. They're plain English — no special syntax needed.</p>
+  </details>
+  <details>
+    <summary>Is this a subscription?</summary>
+    <p>Nope. One payment, lifetime access. Yours forever.</p>
+  </details>
+  <details>
+    <summary>I'm a new freelancer. Is this for me?</summary>
+    <p>Absolutely. Whether you're just starting out or have been freelancing for years, these prompts and templates give you a professional system from day one.</p>
+  </details>
+</section>
+
+<!-- ═══════════════════════════════ FINAL CTA ═══════════════════════════════ -->
+<section class="final-cta reveal">
+  <p class="section-label">// Get it now</p>
+  <h2>Your freelance OS<br>awaits.</h2>
+  <p>Stop losing time to bad emails, messy projects, and underpriced work. Download FreelanceOS and run your business like a pro — starting today.</p>
+
+  <a href="https://franklyn86.gumroad.com/l/rcibv" target="_blank" class="btn-primary">
+    Buy FreelanceOS Now
+    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/><polyline points="12 5 19 12 12 19"/></svg>
+  </a>
+
+  <div>
+    <p class="guarantee">🔒 &nbsp;Secure checkout via Gumroad · Instant digital delivery</p>
+  </div>
+</section>
+
+<!-- ═══════════════════════════════ FOOTER ═══════════════════════════════ -->
+<footer>
+  <span>© 2025 FreelanceOS</span>
+  <span>Powered by Gumroad · Instant Delivery</span>
+</footer>
+
+<!-- ═══════════════════════════════ STICKY BAR ═══════════════════════════════ -->
+<div class="sticky-bar" id="stickyBar">
+  <p class="label">FreelanceOS — <span>120 Prompts + 8 Templates</span></p>
+  <a href="https://franklyn86.gumroad.com/l/rcibv" target="_blank" class="btn-primary">
+    Get Instant Access →
+  </a>
+</div>
+
+<script>
+  // Sticky bar on scroll
+  const bar = document.getElementById('stickyBar');
+  window.addEventListener('scroll', () => {
+    bar.classList.toggle('visible', window.scrollY > 400);
+  });
+
+  // Reveal on scroll
+  const reveals = document.querySelectorAll('.reveal');
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } });
+  }, { threshold: 0.08 });
+  reveals.forEach(r => io.observe(r));
+</script>
+</body>
+</html>
